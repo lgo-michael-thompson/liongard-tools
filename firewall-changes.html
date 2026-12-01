@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firewall Changes | Liongard Tools</title><meta name="description" content="Firewall configuration changes across Liongard environments, with an approval trail.">
+<link rel="icon" href="assets/img/it-docs.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Liongard <span>Tools</span></a><nav><a href="index.html">Home</a><a href="it-docs.html">IT Docs</a><a href="alert-review.html">Alert Review</a><a href="deployment-report.html">Deployment Report</a><a href="firewall-changes.html" class="on">Firewall Changes</a><a href="getting-a-key.html">Access keys</a></nav></div></header>
+<section class="hero"><div class="wrap"><img class="icon" src="assets/img/firewall-changes.png" alt=""><h1>Firewall Changes</h1><p>Shows every firewall configuration change across the Liongard environments you pick, so changes nobody approved stand out. Review what changed, approve it with a note, and export the trail.</p><a class="btn" href="https://github.com/lgo-michael-thompson/liongard-tools/releases/download/tools-2026-11/Liongard-Firewall-Changes-1.1.1.zip">Download v1.1.1</a><a class="btn ghost" href="#install">How to install</a></div></section>
+<main><div class="wrap"><div class="layout"><aside class="toc"><a href="#install">Install</a><a href="#connect">Connect to Liongard</a><a href="#review">Reviewing changes</a><a href="#screen">What's on screen</a><a href="#good">Good to know</a></aside><div class="content"><h2 id="install">Install</h2><p><a href="https://github.com/lgo-michael-thompson/liongard-tools/releases/download/tools-2026-11/Liongard-Firewall-Changes-1.1.1.zip">Download the app folder</a>, unzip it and open the <code>liongard-firewall-changes</code> folder. You need <a href="https://nodejs.org">Node.js</a> (the LTS version). If it's missing, the installer opens the download page for you. Setup takes about a minute the first time.</p>
+<table><tr><th>Computer</th><th>Run once</th><th>Then open it from</th></tr>
+<tr><td>Mac</td><td>Double-click <code>Install on Mac.command</code></td><td>Launchpad, Spotlight or the Dock</td></tr>
+<tr><td>Windows</td><td>Double-click <code>Install on Windows.bat</code></td><td>The desktop or the Start menu</td></tr>
+<tr><td>Linux</td><td>Run <code>./Install on Linux.sh</code></td><td>Your applications menu</td></tr></table>
+<p>Just want to try it? Use <code>start.command</code>, <code>start.bat</code> or <code>./start.sh</code>. The app offers to add itself to your computer the first time you connect.</p><div class="note">These apps aren't code-signed yet, so your computer may warn you the first time. On Windows, click <b>More info</b>, then <b>Run anyway</b>. If your Mac says <b>"Apple could not verify Install on Mac.command"</b>, open Terminal, type <code>bash</code> and a space, drag the file into the window and press Return. Or click <b>Done</b>, go to <b>System Settings &rsaquo; Privacy &amp; Security</b>, click <b>Open Anyway</b>, then double-click it again. You only need to do this once.</div><h2 id="connect">Connect to Liongard</h2><ol><li>Enter your Liongard instance (the <code>yourcompany</code> in <code>yourcompany.app.liongard.com</code>), your access key ID and the secret. <a href="getting-a-key.html">Need a key?</a></li>
+<li>Tick one client or several in the list on the left, then click <b>Show changes</b>. Search narrows the list, and <b>Only environments with firewalls</b> hides clients without a firewall inspector. Your selection is remembered.</li></ol>
+<p>The secret is never saved, so the app asks for it each time you open it. No key handy? <b>Try with demo data</b> shows the app with made-up clients.</p><h2 id="review">Reviewing changes</h2><ul>
+<li>Filter by firewall type, keywords (separate several with commas, like <code>admin, nat, vpn</code>), change type (added, removed, modified) and approval status.</li>
+<li>Click a change to see exactly what changed, then <b>View this change in Liongard</b> to open that inspection's Changes tab.</li>
+<li><b>Approve</b> a change with your name and a note, such as a ticket number. Anything not yet approved is flagged.</li>
+<li><b>Approve all shown</b> clears everything in the current filter in one go.</li></ul><h2 id="screen">What's on screen</h2><table><tr><th>Section</th><th>What it shows</th></tr>
+<tr><td>Totals</td><td>Changes, how many aren't approved yet, firewalls changed, and environments with unapproved changes.</td></tr>
+<tr><td>Changes per day</td><td>Approved versus not approved. Click a day to filter the list.</td></tr>
+<tr><td>Firewall inspections</td><td>Any firewall inspector that's failing or hasn't run in 3+ days. Changes on those firewalls aren't being picked up.</td></tr>
+<tr><td>By environment</td><td>With several clients picked, changes and unapproved counts per client. Click a row to focus on that client.</td></tr>
+<tr><td>Firewall changes</td><td>The full list, with Export CSV and Export PDF.</td></tr></table>
+<p>Supported firewalls: SonicWall, Fortinet/FortiGate, Cisco Meraki, WatchGuard, Sophos, pfSense/Netgate, OPNsense, Palo Alto, Ubiquiti/UniFi, Cisco ASA/Firepower, Barracuda, Check Point, Juniper SRX, Untangle and Zyxel.</p><h2 id="good">Good to know</h2><ul>
+<li><b>Approvals stay on your computer.</b> They aren't written back to Liongard. Export to CSV to share the approval trail; the export includes a link to each change in Liongard.</li>
+<li>Firewall health uses Liongard's own status, so Inspector Failure, Agent Issue, Timeout and Inspection Stalled are all flagged.</li>
+<li>With more than 10 clients selected, the app shows last-run times only instead of full run history, to stay under Liongard's rate limit.</li></ul></div></div></div></main>
+<footer><div class="wrap">Desktop tools for building client-ready reports from your Liongard data. Questions? Reach out to your Liongard contact. &middot; <a href="https://github.com/lgo-michael-thompson/liongard-tools">View on GitHub</a></div></footer>
+</body></html>
