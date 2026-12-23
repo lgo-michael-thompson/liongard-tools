@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liongard Platform for developers | Liongard Tools</title><meta name="description" content="Download, run and look inside the Liongard Platform proof of concept.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/platform/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>.content{min-width:0}.shot{display:block;width:100%;height:auto;border:1px solid var(--line);margin:1rem 0 1.6rem}.scroll{overflow-x:auto}</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Liongard <span>Tools</span></a><nav><a href="index.html">Home</a><a href="it-docs.html">IT Docs</a><a href="alert-review.html">Alert Review</a><a href="deployment-report.html">Deployment Report</a><a href="firewall-changes.html">Firewall Changes</a><a href="getting-a-key.html">Access keys</a></nav></div></header>
+<section class="hero"><div class="wrap"><img class="icon" src="assets/img/platform/icon.png" alt=""><h1>Liongard Platform</h1><p>The proof of concept for developers. IT Documentation, the Deployment Report and Alert Review, together in one desktop app that looks and moves like Liongard.</p><a class="btn" href="downloads/Liongard-Platform-1.1.0.zip">Download v1.1.0</a><a class="btn ghost" href="#sample">Try it with sample data</a></div></section>
+<main><div class="wrap"><div class="layout"><aside class="toc"><a href="#apps">What's in it</a><a href="#run">Run it</a><a href="#sample">Use sample data</a><a href="#connect">Connect to Liongard</a><a href="#code">Find your way around the code</a><a href="#tests">Test and build</a><a href="#data">Where data is saved</a></aside><div class="content">
+<h2 id="apps">What's in it</h2><p>The download is the full source code, with all three apps inside. The clients in these screenshots are made up.</p>
+<h3>IT Documentation</h3><p>Builds a handoff report for one client: sites, network, servers, cloud services, admin accounts and an offboarding checklist. You can edit it and add the client's branding.</p>
+<img class="shot" src="assets/img/platform/it-documentation.png" width="1440" height="900" loading="lazy" alt="IT Documentation report for a made-up client, with counts at the top and a list of what still needs documenting">
+<h3>Deployment Report</h3><p>Shows how much of a client's Liongard setup is done and what's left, with a deployment score, coverage by device type and a 12-step setup list.</p>
+<img class="shot" src="assets/img/platform/deployment-report.png" width="1440" height="900" loading="lazy" alt="Deployment Report for a made-up client, showing a deployment score of 58 percent and progress by asset type">
+<h3>Alert Review</h3><p>Suggests which alert rules to turn on, stop ticketing or clean up. You'll find it under <b>Admin &rsaquo; Actionable Alerts</b>.</p>
+<img class="shot" src="assets/img/platform/alert-review.png" width="1440" height="900" loading="lazy" alt="Alert Review summary for made-up clients, with a four-part action plan">
+<h2 id="run">Run it</h2><p>You need <a href="https://nodejs.org">Node.js</a> 22.12 or newer. <a href="downloads/Liongard-Platform-1.1.0.zip">Download the app folder</a>, unzip it, then open a terminal in it:</p>
+<pre><code>npm install
+npm start</code></pre>
+<p>If it says Electron is missing, run <code>node node_modules/electron/install.js</code> once and start it again. Some versions of npm skip that download.</p>
+<p>Rather not use a terminal? Open <code>start.command</code> on a Mac, <code>start.bat</code> on Windows or <code>./start.sh</code> on Linux. The <b>Install on</b> files do the same and add a shortcut to your computer.</p>
+<div class="note">The app isn't code-signed, so your computer may warn you the first time. On Windows, click <b>More info</b>, then <b>Run anyway</b>. On a Mac, use the terminal commands above, or go to <b>System Settings &rsaquo; Privacy &amp; Security</b> and click <b>Open Anyway</b>.</div>
+<h2 id="sample">Use sample data</h2><p>You don't need a Liongard account to look around. After <code>npm install</code>, this opens the app with made-up clients:</p>
+<pre><code>npm run start:mock</code></pre>
+<p>Sign in with any instance name, <code>key</code> as the access key ID and <code>secret</code> as the secret. Nothing is sent to Liongard while you're using sample data.</p>
+<h2 id="connect">Connect to Liongard</h2><p>To see real environments, start the app with <code>npm start</code> and enter your instance name, access key ID and secret. <a href="getting-a-key.html">Here's how to make a key.</a> The secret is never saved, so you'll enter it each time.</p>
+<div class="note"><b>Apply to Liongard</b> in Alert Review makes real changes. It creates or updates an alert template called Pre-Production Test Template and applies it to every environment on that instance. Use a test instance. Everything else in the app only reads data.</div>
+<h2 id="code">Find your way around the code</h2><p>It's an Electron app in plain JavaScript, with no build step for the interface.</p>
+<div class="scroll"><table><tr><th>Folder or file</th><th>What's there</th></tr>
+<tr><td><code>src/main.js</code></td><td>The window, menu, sign-in and shared settings</td></tr>
+<tr><td><code>src/modules/docs</code></td><td>IT Documentation</td></tr>
+<tr><td><code>src/modules/deploy</code></td><td>Deployment Report</td></tr>
+<tr><td><code>src/modules/alerts</code></td><td>Alert Review</td></tr>
+<tr><td><code>src/renderer</code></td><td>What you see on screen: top bar, side menu, home page and one file per app</td></tr>
+<tr><td><code>test/mocks</code></td><td>The stand-in Liongard APIs behind the sample data</td></tr></table></div>
+<p>In each app's folder, <code>liongard.js</code> makes the API calls, <code>collector.js</code> turns the results into a report, and <code>ipc.js</code> connects it to the screen. The README in the download covers the rest.</p>
+<h2 id="tests">Test and build</h2><div class="scroll"><table><tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>npm test</code></td><td>Checks all three apps against the sample data</td></tr>
+<tr><td><code>npm run test:e2e</code></td><td>Clicks through the whole app. Run <code>npm i -D playwright</code> first.</td></tr>
+<tr><td><code>npm run dist:mac</code></td><td>Builds a Mac installer</td></tr>
+<tr><td><code>npm run dist:win</code></td><td>Builds a Windows installer</td></tr>
+<tr><td><code>npm run dist:linux</code></td><td>Builds Linux packages</td></tr></table></div>
+<h2 id="data">Where data is saved</h2><p>Settings, Deployment Reports and Alert Reviews go in a <code>data</code> folder inside the app folder. IT Documentation reports go in <b>Liongard IT Docs</b> in your home folder. Both can hold client details, so leave them out if you share your copy or put it in a repository.</p>
+</div></div></div></main>
+<footer><div class="wrap">Desktop tools for building client-ready reports from your Liongard data. Questions? Reach out to your Liongard contact. &middot; <a href="https://github.com/lgo-michael-thompson/liongard-tools">View on GitHub</a></div></footer>
+</body></html>
